@@ -42,14 +42,14 @@ class AwesomeDrawerBar extends StatefulWidget {
     this.duration,
     this.isRTL = false,
     this.disableOnCickOnMainScreen = false,
-    this.showCloseButton  = true,
+    this.trailingWidget ,
   }) : assert(angle <= 0.0 && angle >= -30.0);
 
   // Layout style
   final StyleState type;
 
   // show the close button
-  final bool showCloseButton;
+  final Widget? trailingWidget;
 
   /// controller to have access to the open/close/toggle function of the drawer
   final AwesomeDrawerBarController? controller;
@@ -626,7 +626,7 @@ class _AwesomeDrawerBarState extends State<AwesomeDrawerBar> with SingleTickerPr
                 ),
               ],
             ),
-            if (_animationController.value > 0 && widget.showCloseButton) ...[
+            if (_animationController.value > 0 ) ...[
               Opacity(
                 opacity: _animationController.drive(CurveTween(curve: Curves.easeIn)).value, //Curves.easeOut
                 child: ScaleTransition(
@@ -647,7 +647,7 @@ class _AwesomeDrawerBarState extends State<AwesomeDrawerBar> with SingleTickerPr
                               onPressed: _state == DrawerState.open ? () => toggle() : null,
                               backgroundColor: Colors.transparent,
                               elevation: 0.0,
-                              child: Icon(Icons.close, size: 20),
+                              child:widget.trailingWidget ?? const Icon(Icons.close, size: 20),
                             ),
                           ),
                         ),
